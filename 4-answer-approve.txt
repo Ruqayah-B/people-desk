@@ -1,0 +1,14 @@
+The answer to the Approve error. Try to find it with Error trace first.
+
+The message comes from SQL Server, so it looks like a database error.
+The procedure is fine. The form sends it the wrong value.
+
+btnApprove_Click reads the cell you clicked. Click a request number and it works.
+Click an employee name and the form sends "Sara Alharbi" as the request number.
+
+In src/Leave/LeaveForm.cs, change this line:
+    object requestId = gridRequests.CurrentCell.Value;
+to this:
+    object requestId = gridRequests.CurrentRow.Cells["RequestId"].Value;
+
+Then run 2-run.bat again.
